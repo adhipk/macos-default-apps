@@ -1,0 +1,48 @@
+default-apps - inspect and change macOS default application handlers
+
+Usage:
+  default-apps
+  default-apps list
+  default-apps get TARGET [...]
+  default-apps set TARGET APP
+  default-apps help
+  default-apps --help
+
+Commands:
+  list
+      List common default handlers. This is also the default command when no
+      arguments are provided.
+
+  get TARGET [...]
+      Print the handler for each target. The "get" keyword is optional, so
+      "default-apps .md" is equivalent to "default-apps get .md".
+
+  set TARGET APP
+      Set the default application for a file extension or URL scheme. Changing
+      defaults requires duti, installed with "brew install duti".
+
+  help, -h, --help
+      Show this help text.
+
+Targets:
+  .EXTENSION
+      A file extension with a leading dot, such as ".md" or ".pdf".
+
+  URL:
+      A URL scheme with a trailing colon, such as "https:" or "mailto:".
+
+  PATH
+      An existing file path. Paths can be inspected with "get" but cannot be
+      changed with "set".
+
+Applications:
+  APP may be an application name, an application path, or a bundle ID.
+
+Examples:
+  default-apps list
+  default-apps get .md .txt
+  default-apps .pdf
+  default-apps set .md Obsidian
+  default-apps set .md /Applications/Obsidian.app
+  default-apps set .md md.obsidian
+  default-apps set https: Safari
